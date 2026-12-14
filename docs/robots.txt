@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dtsykunov.github.io/pause-app/sitemap.xml
+Sitemap: https://bilec.github.io/stillpoint/sitemap.xml

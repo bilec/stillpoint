@@ -1,47 +1,44 @@
 <!DOCTYPE html>
 <!--
-  GitHub Pages site for Pause. Serve from /docs on the default branch
+  GitHub Pages site for Stillpoint. Serve from /docs on the default branch
   (Settings → Pages → Source: deploy from branch, /docs).
-  Repo/URL assumption (change in one place here if different):
-    repo:  dtsykunov/pause-app
-    site:  https://dtsykunov.github.io/pause-app/
 -->
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <title>Pause, a short, timed pause before you open distracting apps (Android)</title>
-  <meta name="description" content="Pause is a free, open-source Android app that adds a short, timed pause before you open distracting apps, so opening is a deliberate choice. For any phone without a built-in pause before apps open. No account, no tracking, no subscription." />
+  <title>Stillpoint, a short pause before you open distracting apps (Android)</title>
+  <meta name="description" content="Stillpoint is a free, open-source Android app that adds a short, timed pause before you open distracting apps, so opening is a deliberate choice. For any phone without a built-in pause before apps open. No account, no tracking, no subscription." />
   <meta name="keywords" content="screen time, digital wellbeing, focus, reduce phone distractions, app blocker alternative, Pause Point alternative, Android accessibility, older Android phones, open-source" />
-  <meta name="author" content="Pause" />
+  <meta name="author" content="Stillpoint" />
   <meta name="theme-color" content="#F5F0FC" />
-  <link rel="canonical" href="https://dtsykunov.github.io/pause-app/" />
+  <link rel="canonical" href="https://bilec.github.io/stillpoint/" />
   <link rel="icon" type="image/png" href="favicon.png" />
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Pause" />
-  <meta property="og:title" content="Pause, a timed pause before you open distracting apps" />
+  <meta property="og:site_name" content="Stillpoint" />
+  <meta property="og:title" content="Stillpoint, a timed pause before you open distracting apps" />
   <meta property="og:description" content="A short, timed pause before you open distracting apps on Android. Free, open-source, no tracking, no subscription." />
-  <meta property="og:url" content="https://dtsykunov.github.io/pause-app/" />
-  <meta property="og:image" content="https://dtsykunov.github.io/pause-app/og.png" />
+  <meta property="og:url" content="https://bilec.github.io/stillpoint/" />
+  <meta property="og:image" content="https://bilec.github.io/stillpoint/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Pause, a timed pause before you open distracting apps" />
+  <meta name="twitter:title" content="Stillpoint, a timed pause before you open distracting apps" />
   <meta name="twitter:description" content="A short, timed pause before you open distracting apps on Android. Free and open-source." />
-  <meta name="twitter:image" content="https://dtsykunov.github.io/pause-app/og.png" />
+  <meta name="twitter:image" content="https://bilec.github.io/stillpoint/og.png" />
 
   <!-- Structured data for search engines -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "Pause",
+    "name": "Stillpoint",
     "operatingSystem": "Android 7.0+",
     "applicationCategory": "LifestyleApplication",
     "description": "A free, open-source Android app that adds a short, timed pause before you open distracting apps, so you open with intention. For phones without a built-in pause before apps open.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "downloadUrl": "https://f-droid.org/en/packages/com.dtsykunov.pause/"
+    "downloadUrl": "https://github.com/bilec/stillpoint/releases"
   }
   </script>
 
@@ -92,9 +89,6 @@
     }
     .btn:hover { filter: brightness(1.07); }
     .btn.ghost { background: transparent; color: var(--dim); font-weight: 500; }
-    .fdroid-badge { display: inline-block; margin: 6px; line-height: 0; }
-    .fdroid-badge img { height: 56px; width: auto; }
-    .fdroid-badge:hover { filter: brightness(1.07); }
     .sub { color: var(--dim); font-size: 0.9rem; margin-top: 14px; }
 
     section { padding: 40px 0; border-top: 1px solid var(--outline); }
@@ -145,18 +139,16 @@
   <div class="wrap">
     <header>
       <div class="ring" aria-hidden="true"><span></span></div>
-      <h1>Pause</h1>
+      <h1>Stillpoint</h1>
       <p class="tagline">A short pause before chosen apps open. Enough to turn an automatic tap into a deliberate choice.</p>
-      <a class="fdroid-badge" href="https://f-droid.org/en/packages/com.dtsykunov.pause/"><img src="fdroid-badge.svg" alt="Get it on F-Droid" height="56" /></a>
-      <br />
-      <a class="btn ghost" href="https://github.com/dtsykunov/pause-app/releases/latest">Download APK from GitHub</a>
-      <a class="btn ghost" href="https://github.com/dtsykunov/pause-app">Source code on GitHub</a>
+      <a class="btn" href="https://github.com/bilec/stillpoint/releases">Download APK from GitHub</a>
+      <a class="btn ghost" href="https://github.com/bilec/stillpoint">Source code on GitHub</a>
       <p class="sub">Free &amp; open-source · no account · no tracking · no subscription</p>
     </header>
 
     <section>
       <h2>What it does</h2>
-      <p>When you open an app you've chosen, Pause covers the screen with a short countdown before you
+      <p>When you open an app you've chosen, Stillpoint covers the screen with a short countdown before you
       can continue, so you open on purpose, or back out. It's friction, not a hard block.</p>
     </section>
 
@@ -190,7 +182,7 @@
 
     <section>
       <h2>Heads up: it needs accessibility access</h2>
-      <p>Pause needs Android's Accessibility Service to detect when a chosen app opens.</p>
+      <p>Stillpoint needs Android's Accessibility Service to detect when a chosen app opens.</p>
     </section>
 
     <section>
@@ -203,7 +195,7 @@
       <a class="inline" href="https://www.android.com/digital-wellbeing/">Digital Wellbeing</a>
       is a different thing: its app timers and Focus mode set daily limits or block on a schedule,
       not a pause each time you reach for an app.</p>
-      <p>Pause is for every phone without that built-in pause, which today is most of them:</p>
+      <p>Stillpoint is for phones without that built-in pause:</p>
       <div class="features">
         <div class="feature"><h3>No Pause Point yet</h3><p>Android 16 and earlier, or a newer phone still waiting for the rollout.</p></div>
         <div class="feature"><h3>Custom ROMs</h3><p>AOSP ROMs like LineageOS ship without Google's Digital Wellbeing.</p></div>
@@ -214,7 +206,7 @@
     <section>
       <h2>Other apps</h2>
       <p>Other apps add similar friction, but many bundle extra features (habit trackers, leaderboards,
-      browser filters, parental controls) or put the core behind a subscription. Pause does one thing:
+      browser filters, parental controls) or put the core behind a subscription. Stillpoint does one thing:
       a timed pause before a chosen app opens. It's free and open-source, with no account and no
       payment.</p>
     </section>
@@ -222,8 +214,8 @@
     <section>
       <h2>Set up</h2>
       <ol class="steps">
-        <li>Install from <a class="inline" href="https://f-droid.org/en/packages/com.dtsykunov.pause/">F-Droid</a> (or <a class="inline" href="https://github.com/dtsykunov/pause-app/releases/latest">download the APK from GitHub</a> and allow installs from unknown sources if asked).</li>
-        <li>Open Pause and turn on accessibility access.</li>
+        <li><a class="inline" href="https://github.com/bilec/stillpoint/releases">Download the APK from GitHub</a> and allow installation if Android asks.</li>
+        <li>Open Stillpoint and turn on accessibility access.</li>
         <li>Set your pause length and message, then choose the apps to pause.</li>
       </ol>
     </section>

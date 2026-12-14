@@ -37,11 +37,36 @@ The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Install
 
-With the phone connected over USB (USB debugging enabled):
+Download the signed APK from [GitHub Releases](https://github.com/bilec/stillpoint/releases).
+Open the APK on your phone and allow installation from the app handling the
+download if Android asks.
+
+To install a local debug build with USB debugging enabled:
 
 ```sh
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
+
+## Publish a GitHub release
+
+1. Enable GitHub Actions for the fork. Create an Android release keystore
+   (for example, in Android Studio) and keep a secure backup. Use the same
+   signing key for future updates.
+2. Under **Settings → Secrets and variables → Actions**, add the repository
+   secrets `KEYSTORE_BASE64` (the keystore file encoded as Base64),
+   `KEYSTORE_PASSWORD`, `KEY_ALIAS`, and `KEY_PASSWORD`.
+3. Set `versionName` and increment `versionCode` in `app/build.gradle.kts` for
+   each release. Commit and push that change, then tag the release commit.
+   For example, for version `0.5.1`:
+
+   ```sh
+   git tag v0.5.1
+   git push origin v0.5.1
+   ```
+
+The workflow builds, signs, and verifies the APK, then attaches
+`stillpoint-v0.5.1.apk` to the GitHub release. Tags such as `v0.5.1-beta.1`
+publish prereleases.
 
 ## Set up on the phone
 
