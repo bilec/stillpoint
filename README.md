@@ -16,12 +16,12 @@ screen, so it needs no "draw over other apps" permission, and the app has no net
 
 ## Screenshots
 
-Screenshots from a Stillpoint debug build using the Pure black palette and
-sample stats.
+Screenshots from a Stillpoint debug build using the System palette and sample
+stats.
 
 <p align="center">
   <img src="docs/screenshots/overlay.png" width="200" alt="Segmented countdown before a chosen app opens" />
-  <img src="docs/screenshots/settings.png" width="200" alt="Main settings with pause length and More settings" />
+  <img src="docs/screenshots/settings.png" width="200" alt="Main settings with pause length and appearance controls" />
   <img src="docs/screenshots/apps.png" width="200" alt="Choosing which apps to pause" />
   <img src="docs/screenshots/stats.png" width="200" alt="Per-app stats and total time paused" />
 </p>
@@ -51,10 +51,12 @@ are not carried over, and accessibility access must be enabled for Stillpoint.
 1. Open **Stillpoint**.
 2. Tap **Turn on** in the accessibility card and enable **Stillpoint monitor** in the system settings.
    (On some phones this lives under *Settings → Accessibility → Installed apps*.)
-   Debug builds append **(debug)** to both labels.
+   Debug builds append **(debug)** to the service label only.
 3. Back in the app, set the **pause length** and choose the apps you want to gate.
 
-Open **More settings** to choose a color palette for the app and pause screen.
+Under **Appearance**, choose a shared palette for the app and pause screen.
+**System** follows Android's light or dark mode and uses the system accent on
+Android 12 and later, or blue on older versions.
 **Pure black** uses a black background even when Android is in light mode.
 The app's status bar matches the palette; the waiting cover leaves Android's
 status bar visible and unchanged.

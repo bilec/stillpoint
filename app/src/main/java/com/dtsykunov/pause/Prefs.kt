@@ -117,7 +117,7 @@ object Prefs {
 
     fun palette(c: Context): Palette {
         val saved = sp(c).getString(KEY_PALETTE, null)
-        return Palette.entries.firstOrNull { it.name == saved } ?: Palette.LAVENDER
+        return Palette.entries.firstOrNull { it.name == saved } ?: Palette.SYSTEM
     }
 
     fun setPalette(c: Context, palette: Palette) {

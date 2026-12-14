@@ -32,10 +32,20 @@
         <item name="android:windowBackground">?android:attr/colorBackground</item>
         <item name="android:statusBarColor">?android:attr/colorBackground</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="colorPrimary">#C9B7FF</item>
-        <item name="colorSecondary">#C9B7FF</item>
+        <item name="colorPrimary">#A8C7FA</item>
+        <item name="colorSecondary">#A8C7FA</item>
         <item name="colorOnPrimary">#000000</item>
         <item name="colorOnSecondary">#000000</item>
+        <item name="colorPrimaryContainer">#253951</item>
+        <item name="colorOnPrimaryContainer">#D2E3FC</item>
+        <item name="colorSecondaryContainer">#303134</item>
+        <item name="colorOnSecondaryContainer">#E8EAED</item>
+        <item name="colorSurface">#171819</item>
+        <item name="colorSurfaceVariant">#303134</item>
+        <item name="colorOnSurface">#E8EAED</item>
+        <item name="colorOnSurfaceVariant">#BDC1C6</item>
+        <item name="colorOutline">#5F6368</item>
+        <item name="colorOutlineVariant">#5F6368</item>
     </style>
 
     <!-- Small tracked, uppercase section labels. -->

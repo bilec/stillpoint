@@ -103,17 +103,6 @@ class MainActivity : AppCompatActivity() {
             Prefs.setSegmentedCountdown(this, checked)
         }
 
-        fun showMoreSettings(expanded: Boolean) {
-            binding.moreSettings.visibility = if (expanded) View.VISIBLE else View.GONE
-            binding.moreSettingsButton.setText(
-                if (expanded) R.string.hide_more_settings else R.string.more_settings
-            )
-        }
-        showMoreSettings(savedInstanceState?.getBoolean("more_settings_open") == true)
-        binding.moreSettingsButton.setOnClickListener {
-            showMoreSettings(binding.moreSettings.visibility != View.VISIBLE)
-        }
-
         binding.paletteButton.text = getString(R.string.palette_value, getString(palette.title))
         binding.paletteButton.setOnClickListener {
             val palettes = Palette.entries
@@ -154,11 +143,6 @@ class MainActivity : AppCompatActivity() {
             binding.pauseAgainSwitch.isChecked = on
             Prefs.setPauseAgainWhenAllowEnds(this, on)
         }
-    }
-
-    override fun onSaveInstanceState(outState: Bundle) {
-        super.onSaveInstanceState(outState)
-        outState.putBoolean("more_settings_open", binding.moreSettings.visibility == View.VISIBLE)
     }
 
     private fun applyDurationModeVisibility(random: Boolean) {

@@ -339,27 +339,27 @@
             android:focusable="false" />
     </LinearLayout>
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/moreSettingsButton"
-        style="@style/Widget.Material3.Button.TextButton"
+    <TextView
+        style="@style/Eyebrow"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:minHeight="48dp"
-        android:text="@string/more_settings" />
-
-    <LinearLayout
-        android:id="@+id/moreSettings"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:visibility="gone">
+        android:layout_marginTop="20dp"
+        android:text="@string/section_appearance" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/paletteButton"
         style="@style/Widget.Material3.Button.TonalButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
         android:minHeight="48dp" />
+
+    <TextView
+        style="@style/Eyebrow"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="@string/section_countdown" />
 
     <com.google.android.material.materialswitch.MaterialSwitch
         android:id="@+id/segmentedSwitch"
@@ -515,6 +515,5 @@
             android:focusable="false" />
     </LinearLayout>
 
-    </LinearLayout>
     </LinearLayout>
 </ScrollView>

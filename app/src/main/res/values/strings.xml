@@ -1,9 +1,9 @@
 <resources>
-    <string name="more_settings">More settings</string>
-    <string name="hide_more_settings">Hide more settings</string>
+    <string name="section_appearance">Appearance</string>
+    <string name="section_countdown">Countdown</string>
     <string name="palette_title">Color palette</string>
     <string name="palette_value">Color palette: %1$s</string>
-    <string name="palette_lavender">Lavender</string>
+    <string name="palette_system">System</string>
     <string name="palette_teal">Teal accent</string>
     <string name="palette_black">Pure black</string>
     <string name="segmented_countdown">Segmented countdown</string>

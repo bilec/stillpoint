@@ -1,0 +1,4 @@
+<resources>
+    <color name="breath">@android:color/system_accent1_700</color>
+    <color name="breath_container">@android:color/system_accent1_100</color>
+</resources>

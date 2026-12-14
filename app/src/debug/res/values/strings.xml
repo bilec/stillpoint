@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Stillpoint (debug)</string>
     <string name="service_label">Stillpoint monitor (debug)</string>
 </resources>
