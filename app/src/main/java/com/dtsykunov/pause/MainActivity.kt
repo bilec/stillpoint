@@ -22,6 +22,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        val palette = Prefs.palette(this)
+        setTheme(palette.theme)
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -96,6 +98,39 @@ class MainActivity : AppCompatActivity() {
             Prefs.setShowTimer(this, show)
         }
 
+        binding.segmentedSwitch.isChecked = Prefs.segmentedCountdown(this)
+        binding.segmentedSwitch.setOnCheckedChangeListener { _, checked ->
+            Prefs.setSegmentedCountdown(this, checked)
+        }
+
+        fun showMoreSettings(expanded: Boolean) {
+            binding.moreSettings.visibility = if (expanded) View.VISIBLE else View.GONE
+            binding.moreSettingsButton.setText(
+                if (expanded) R.string.hide_more_settings else R.string.more_settings
+            )
+        }
+        showMoreSettings(savedInstanceState?.getBoolean("more_settings_open") == true)
+        binding.moreSettingsButton.setOnClickListener {
+            showMoreSettings(binding.moreSettings.visibility != View.VISIBLE)
+        }
+
+        binding.paletteButton.text = getString(R.string.palette_value, getString(palette.title))
+        binding.paletteButton.setOnClickListener {
+            val palettes = Palette.entries
+            MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.palette_title)
+                .setSingleChoiceItems(palettes.map { getString(it.title) }.toTypedArray(), palette.ordinal) { dialog, index ->
+                    dialog.dismiss()
+                    val selected = palettes[index]
+                    if (selected != palette) {
+                        Prefs.setPalette(this, selected)
+                        recreate()
+                    }
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+        }
+
         binding.phraseInput.setText(Prefs.phrase(this))
         binding.saveMessageButton.setOnClickListener {
             Prefs.setPhrase(this, binding.phraseInput.text?.toString().orEmpty())
@@ -119,6 +154,11 @@ class MainActivity : AppCompatActivity() {
             binding.pauseAgainSwitch.isChecked = on
             Prefs.setPauseAgainWhenAllowEnds(this, on)
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean("more_settings_open", binding.moreSettings.visibility == View.VISIBLE)
     }
 
     private fun applyDurationModeVisibility(random: Boolean) {

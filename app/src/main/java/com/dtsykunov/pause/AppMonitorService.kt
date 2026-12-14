@@ -11,6 +11,7 @@ import android.graphics.Rect
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
 import android.os.SystemClock
 import android.provider.Settings
 import android.view.accessibility.AccessibilityEvent
@@ -55,7 +56,7 @@ class AppMonitorService : AccessibilityService() {
     /** Pending "this app's allow window just ran out" check, for the app in front. At most one:
      *  moving to another app simply replaces it. [allowedUntil] stays the source of truth, so a
      *  runnable left pointing at an app the user has left is harmless — it sees the app isn't in
-     *  front and stops. Nothing needs cancelling on navigation, lock, or app switch. */
+     *  front and stops. */
     private var expiryRunnable: Runnable? = null
 
     private val handler = Handler(Looper.getMainLooper())
@@ -75,6 +76,7 @@ class AppMonitorService : AccessibilityService() {
     private val launcherTtlMs = 30_000L
 
     private val keyguard by lazy { getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager }
+    private val powerManager by lazy { getSystemService(PowerManager::class.java) }
 
     private val powerReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
@@ -88,6 +90,7 @@ class AppMonitorService : AccessibilityService() {
                     // lock — otherwise power-button + a short wait would dodge it.
                     if (overlay?.isShowing == true) currentApp = null
                     cancelPending()
+                    cancelExpiryCheck()
                     overlay?.dismissNow()
                     overlay = null
                 }
@@ -188,7 +191,7 @@ class AppMonitorService : AccessibilityService() {
 
     /** Confirm the real foreground app and intervene if it's a newly-opened paused one. */
     private fun evaluateForeground(retriesLeft: Int = confirmRetries) {
-        if (keyguard.isKeyguardLocked) return
+        if (!powerManager.isInteractive || keyguard.isKeyguardLocked) return
         if (!Prefs.globalEnabled(this)) return
         val active = rootInActiveWindow?.packageName?.toString() ?: return
         if (isTransientWindow(active)) return // system UI, keyboard, our own overlay
@@ -340,7 +343,7 @@ class AppMonitorService : AccessibilityService() {
     /** [pkg]'s allow window has run out: show the pause again if the user is still in that app. */
     private fun onAllowExpired(pkg: String, retriesLeft: Int) {
         expiryRunnable = null
-        if (!Prefs.pauseAgainWhenAllowEnds(this) || !Prefs.globalEnabled(this)) return
+        if (!powerManager.isInteractive || !Prefs.pauseAgainWhenAllowEnds(this) || !Prefs.globalEnabled(this)) return
         // The app can have been un-paused since this was armed: nothing clears allowedUntil, and
         // un-pausing doesn't cancel a pending check.
         if (!Prefs.isBlocked(this, pkg)) return

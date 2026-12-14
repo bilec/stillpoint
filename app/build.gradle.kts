@@ -20,7 +20,7 @@ android {
     buildToolsVersion = "34.0.0"
 
     defaultConfig {
-        applicationId = "com.dtsykunov.pause"
+        applicationId = "com.stillpoint.app"
         minSdk = 24
         targetSdk = 34
         versionCode = 24

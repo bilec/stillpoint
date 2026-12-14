@@ -2,18 +2,23 @@ package com.dtsykunov.pause
 
 import android.accessibilityservice.AccessibilityService
 import android.graphics.PixelFormat
-import android.view.ContextThemeWrapper
+import android.os.Build
 import android.os.CountDownTimer
+import android.view.ContextThemeWrapper
 import android.view.Gravity
 import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
+import android.view.WindowInsets
 import android.view.WindowManager
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.view.animation.Animation
 import android.view.animation.ScaleAnimation
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import com.google.android.material.R as MaterialR
+import com.google.android.material.color.MaterialColors
 import com.dtsykunov.pause.databinding.OverlayInterventionBinding
-import kotlin.math.ceil
 
 /**
  * The full-screen "screen cover" shown over a paused app: a panel slides up to cover the
@@ -35,8 +40,9 @@ class InterventionOverlay(
     private val wm = service.getSystemService(AccessibilityService.WINDOW_SERVICE) as WindowManager
     // Material widgets require a Material theme on the inflating context; the bare service
     // context has none, so wrap it in the app theme.
-    private val themedContext = ContextThemeWrapper(service, R.style.Theme_Pause)
+    private val themedContext = ContextThemeWrapper(service, Prefs.palette(service).theme)
     private val binding = OverlayInterventionBinding.inflate(LayoutInflater.from(themedContext))
+    private val segmented = Prefs.segmentedCountdown(service)
 
     var isShowing = false
         private set
@@ -67,6 +73,19 @@ class InterventionOverlay(
             PixelFormat.TRANSLUCENT
         ).apply { gravity = Gravity.TOP }
 
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
+            val types = WindowInsetsCompat.Type.statusBars() or WindowInsetsCompat.Type.displayCutout()
+            val top = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                wm.currentWindowMetrics.windowInsets.getInsetsIgnoringVisibility(
+                    WindowInsets.Type.statusBars() or WindowInsets.Type.displayCutout()
+                ).top
+            } else {
+                insets.getInsetsIgnoringVisibility(types).top
+            }
+            view.setPadding(0, top, 0, 0)
+            insets
+        }
+
         wm.addView(binding.root, params)
         isShowing = true
         binding.root.requestFocus()
@@ -75,8 +94,9 @@ class InterventionOverlay(
         // content in rather than sliding the whole panel up.
         binding.content.alpha = 0f
         binding.content.post {
+            if (removed || dismissing) return@post
             binding.content.animate().alpha(1f).setDuration(250).start()
-            startBreathing()
+            if (!segmented) startBreathing()
             startCountdown()
         }
     }
@@ -105,6 +125,14 @@ class InterventionOverlay(
         }
         binding.countdownText.text = seconds.toString()
         binding.countdownText.visibility = if (showTimer) View.VISIBLE else View.GONE
+        if (segmented) {
+            binding.breathCircle.visibility = View.GONE
+            binding.segmentedCountdown.visibility = View.VISIBLE
+            binding.segmentedCountdown.update(seconds, seconds)
+            binding.countdownText.setTextColor(
+                MaterialColors.getColor(binding.countdownText, MaterialR.attr.colorOnSurface)
+            )
+        }
         binding.breatheText.text = phrase
     }
 
@@ -135,13 +163,19 @@ class InterventionOverlay(
     }
 
     private fun startCountdown() {
-        timer = object : CountDownTimer(seconds * 1000L, 100) {
+        val duration = seconds * 1000L
+        val interval = if (showTimer || segmented) 1000L else duration
+        timer = object : CountDownTimer(duration, interval) {
             override fun onTick(msLeft: Long) {
-                binding.countdownText.text = ceil(msLeft / 1000.0).toInt().coerceAtLeast(1).toString()
+                val left = ((msLeft + 999L) / 1000L).toInt()
+                if (showTimer) binding.countdownText.text = left.toString()
+                if (segmented) binding.segmentedCountdown.update(left, seconds)
             }
 
             override fun onFinish() {
-                binding.countdownText.text = "0"
+                if (showTimer) binding.countdownText.text = "0"
+                if (segmented) binding.segmentedCountdown.update(0, seconds)
+                binding.breathCircle.clearAnimation()
                 revealButtons()
             }
         }.start()
@@ -165,6 +199,7 @@ class InterventionOverlay(
 
     private fun slideOutAndRemove() {
         timer?.cancel()
+        binding.breathCircle.clearAnimation()
         val h = binding.panel.height.toFloat()
         binding.panel.animate()
             .translationY(h)
@@ -176,6 +211,7 @@ class InterventionOverlay(
     /** Remove immediately without animation (e.g. when the service is shutting down). */
     fun dismissNow() {
         timer?.cancel()
+        binding.breathCircle.clearAnimation()
         removeView()
     }
 

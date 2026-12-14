@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Pause"
+rootProject.name = "Stillpoint"
 include(":app")

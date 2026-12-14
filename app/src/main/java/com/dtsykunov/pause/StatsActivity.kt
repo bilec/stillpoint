@@ -5,6 +5,8 @@ import android.view.Gravity
 import android.view.LayoutInflater
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.R as MaterialR
+import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.dtsykunov.pause.databinding.ActivityStatsBinding
 import com.dtsykunov.pause.databinding.ItemStatBinding
@@ -14,6 +16,7 @@ class StatsActivity : AppCompatActivity() {
     private lateinit var binding: ActivityStatsBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(Prefs.palette(this).theme)
         super.onCreate(savedInstanceState)
         binding = ActivityStatsBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -53,7 +56,7 @@ class StatsActivity : AppCompatActivity() {
                 text = getString(R.string.stats_empty)
                 gravity = Gravity.CENTER
                 textSize = 16f
-                setTextColor(getColor(R.color.text_dim))
+                setTextColor(MaterialColors.getColor(this, MaterialR.attr.colorOnSurfaceVariant))
                 setPadding(0, 64, 0, 0)
             }
             container.addView(empty)

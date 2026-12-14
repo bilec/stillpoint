@@ -18,6 +18,7 @@ class AppsActivity : AppCompatActivity() {
     private var allEntries: List<AppEntry> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(Prefs.palette(this).theme)
         super.onCreate(savedInstanceState)
         binding = ActivityAppsBinding.inflate(layoutInflater)
         setContentView(binding.root)

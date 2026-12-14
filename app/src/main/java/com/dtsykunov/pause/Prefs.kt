@@ -15,6 +15,8 @@ object Prefs {
     private const val KEY_DURATION_MAX = "duration_max"
     private const val KEY_PHRASE = "pause_phrase"
     private const val KEY_SHOW_TIMER = "show_timer"
+    private const val KEY_PALETTE = "palette"
+    private const val KEY_SEGMENTED_COUNTDOWN = "segmented_countdown"
     private const val KEY_ALLOW_MIN = "allow_minutes"
     private const val KEY_PAUSE_AGAIN = "pause_again"
     private const val KEY_STAT_PKGS = "stat_packages"
@@ -111,6 +113,21 @@ object Prefs {
 
     fun setShowTimer(c: Context, show: Boolean) {
         sp(c).edit().putBoolean(KEY_SHOW_TIMER, show).apply()
+    }
+
+    fun palette(c: Context): Palette {
+        val saved = sp(c).getString(KEY_PALETTE, null)
+        return Palette.entries.firstOrNull { it.name == saved } ?: Palette.LAVENDER
+    }
+
+    fun setPalette(c: Context, palette: Palette) {
+        sp(c).edit().putString(KEY_PALETTE, palette.name).apply()
+    }
+
+    fun segmentedCountdown(c: Context): Boolean = sp(c).getBoolean(KEY_SEGMENTED_COUNTDOWN, false)
+
+    fun setSegmentedCountdown(c: Context, enabled: Boolean) {
+        sp(c).edit().putBoolean(KEY_SEGMENTED_COUNTDOWN, enabled).apply()
     }
 
     /** Minutes after "Open anyway" during which the app won't be paused again. */

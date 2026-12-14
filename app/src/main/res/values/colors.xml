@@ -8,6 +8,9 @@
     <color name="text_primary">#2B2442</color>
     <color name="text_dim">#6A6080</color>
     <color name="outline">#C4BAE0</color>
+    <color name="teal_accent">#25635E</color>
+    <color name="teal_container">#C4E4DF</color>
+    <bool name="light_status_bar">true</bool>
 
     <!-- Status cards: muted sage for ready, soft rose for needs-attention (kept low-saturation
          to sit with the lavender ground). -->
@@ -17,11 +20,4 @@
     <color name="status_warn">#8E2F3D</color>
     <color name="status_warn_container">#F4DEE1</color>
     <color name="status_warn_outline">#E0B3BA</color>
-
-    <!-- Pause overlay -->
-    <color name="overlay_bg">#F5F0FC</color>
-    <color name="overlay_circle">#7260A8</color>
-    <color name="overlay_text">#2B2442</color>
-    <color name="overlay_text_dim">#6A6080</color>
-    <color name="overlay_countdown">#F5F0FC</color>
 </resources>
