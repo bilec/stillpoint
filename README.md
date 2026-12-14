@@ -1,29 +1,27 @@
-# Pause
+## Stillpoint
 
-A minimal Android app that adds a short, timed pause before you open chosen apps. When you launch a
-selected app, the screen is covered by a panel with a countdown; only after it finishes can you choose
-**Open anyway** or **Cancel**. The pause screen also shows how many times you've opened that app in the
-last 24 hours and when you last opened it.
+Stillpoint is a fork of [Pause](https://github.com/dtsykunov/pause-app), a
+minimal Android app that adds a short, customizable pause before opening
+selected apps. You can cancel at any time or choose **Open anyway** when the
+countdown ends. The pause screen shows your attempts in the last 24 hours and
+when you last opened the app.
 
 It uses an Accessibility Service to detect app launches and an accessibility overlay to draw the pause
 screen, so it needs no "draw over other apps" permission, and the app has no network access.
 
 > **Check your phone first.** Recent Android versions include this natively: Digital Wellbeing's app
 > timers and Focus mode, and Android 17's Pause Point (a built-in delay before selected apps, on Pixel
-> and Samsung). If your phone has those, prefer them. Pause is for older devices, custom ROMs, and
+> and Samsung). If your phone has those, prefer them. Stillpoint is for older devices, custom ROMs, and
 > phones that ship without Google's Digital Wellbeing.
-
-## Get the app
-
-[<img src="docs/fdroid-badge.svg" alt="Get it on F-Droid" height="80">](https://f-droid.org/en/packages/com.dtsykunov.pause/)
-
-Or download the APK from [GitHub Releases](https://github.com/dtsykunov/pause-app/releases/latest).
 
 ## Screenshots
 
+Screenshots from a Stillpoint debug build using the Pure black palette and
+sample stats.
+
 <p align="center">
-  <img src="docs/screenshots/overlay.png" width="200" alt="The pause screen: a countdown before a chosen app opens" />
-  <img src="docs/screenshots/settings.png" width="200" alt="Settings: pause length, message, and skip window" />
+  <img src="docs/screenshots/overlay.png" width="200" alt="Segmented countdown before a chosen app opens" />
+  <img src="docs/screenshots/settings.png" width="200" alt="Main settings with pause length and More settings" />
   <img src="docs/screenshots/apps.png" width="200" alt="Choosing which apps to pause" />
   <img src="docs/screenshots/stats.png" width="200" alt="Per-app stats and total time paused" />
 </p>
@@ -47,10 +45,21 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 ## Set up on the phone
 
-1. Open **Pause**.
-2. Tap **Enable accessibility access** and turn on "Pause monitor" in the system settings.
+Stillpoint (`com.stillpoint.app`) installs alongside Pause. Settings and stats
+are not carried over, and accessibility access must be enabled for Stillpoint.
+
+1. Open **Stillpoint**.
+2. Tap **Turn on** in the accessibility card and enable **Stillpoint monitor** in the system settings.
    (On some phones this lives under *Settings → Accessibility → Installed apps*.)
+   Debug builds append **(debug)** to both labels.
 3. Back in the app, set the **pause length** and choose the apps you want to gate.
+
+Open **More settings** to choose a color palette for the app and pause screen.
+**Pure black** uses a black background even when Android is in light mode.
+The app's status bar matches the palette; the waiting cover leaves Android's
+status bar visible and unchanged.
+Enable **Segmented countdown** to replace the breathing circle with a ring whose
+segments disappear as time runs out. The numeric timer remains optional.
 
 ## How it works
 
@@ -59,8 +68,8 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
   avoids re-prompting that app during its session. Optionally, the end of that window becomes a
   check-in instead of a passive gate: the pause reappears if you're still in the app, and you
   choose whether to continue or leave.
-- `InterventionOverlay`: the full-screen cover. It covers the screen immediately, eases in a pulsing
-  circle and countdown, then reveals the choice buttons; it slides back down on dismiss.
+- `InterventionOverlay`: covers the screen with a breathing circle or segmented
+  ring, reveals **Open anyway** when the countdown ends, and slides away on dismiss.
 - `Prefs`: stores the paused-app set, pause length, the rolling 24h list of open attempts, and the
   per-app stats.
 - `MainActivity` / `AppsActivity` / `StatsActivity`: settings (accessibility status, pause length,
