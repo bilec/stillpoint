@@ -33,6 +33,7 @@ SDK with `ANDROID_HOME` or `sdk.dir` in `local.properties`.
 
 ```sh
 ./gradlew assembleDebug
+./gradlew testDebugUnitTest   # JVM unit tests (Robolectric), no device needed
 ```
 
 The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
