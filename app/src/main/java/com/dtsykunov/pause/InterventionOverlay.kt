@@ -9,7 +9,6 @@ import android.view.Gravity
 import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
-import android.view.WindowInsets
 import android.view.WindowManager
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.view.animation.Animation
@@ -43,6 +42,7 @@ class InterventionOverlay(
     private val themedContext = ContextThemeWrapper(service, Prefs.palette(service).theme)
     private val binding = OverlayInterventionBinding.inflate(LayoutInflater.from(themedContext))
     private val segmented = Prefs.segmentedCountdown(service)
+    private val coverStatusBar = Prefs.coverStatusBar(service)
 
     var isShowing = false
         private set
@@ -65,24 +65,46 @@ class InterventionOverlay(
             } else false
         }
 
+        // Lay out behind the status bar, nav bar and cutout so none of the app shows through;
+        // padding keeps the content clear of them.
         val params = WindowManager.LayoutParams(
             WindowManager.LayoutParams.MATCH_PARENT,
             WindowManager.LayoutParams.MATCH_PARENT,
             WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
-            0,
+            WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
             PixelFormat.TRANSLUCENT
-        ).apply { gravity = Gravity.TOP }
-
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
-            val types = WindowInsetsCompat.Type.statusBars() or WindowInsetsCompat.Type.displayCutout()
-            val top = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                wm.currentWindowMetrics.windowInsets.getInsetsIgnoringVisibility(
-                    WindowInsets.Type.statusBars() or WindowInsets.Type.displayCutout()
-                ).top
-            } else {
-                insets.getInsetsIgnoringVisibility(types).top
+        ).apply {
+            gravity = Gravity.TOP
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                fitInsetsTypes = 0
+                layoutInDisplayCutoutMode =
+                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                layoutInDisplayCutoutMode =
+                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
             }
-            view.setPadding(0, top, 0, 0)
+        }
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+            @Suppress("DEPRECATION")
+            binding.root.systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
+                View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+        }
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
+            // An accessibility overlay sits above the system bars, so its own insets omit them;
+            // read the display's instead.
+            val source = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                WindowInsetsCompat.toWindowInsetsCompat(wm.currentWindowMetrics.windowInsets)
+            } else {
+                insets
+            }
+            val safe = source.getInsetsIgnoringVisibility(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            // Unless covering it, keep the top strip transparent so the status bar stays readable.
+            val strip = if (coverStatusBar) 0 else safe.top
+            binding.root.setPadding(0, strip, 0, 0)
+            binding.panel.setPadding(safe.left, safe.top - strip, safe.right, safe.bottom)
             insets
         }
 

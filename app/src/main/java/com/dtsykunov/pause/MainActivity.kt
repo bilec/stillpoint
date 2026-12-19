@@ -103,6 +103,11 @@ class MainActivity : AppCompatActivity() {
             Prefs.setSegmentedCountdown(this, checked)
         }
 
+        binding.coverStatusBarSwitch.isChecked = Prefs.coverStatusBar(this)
+        binding.coverStatusBarSwitch.setOnCheckedChangeListener { _, checked ->
+            Prefs.setCoverStatusBar(this, checked)
+        }
+
         binding.paletteButton.text = getString(R.string.palette_value, getString(palette.title))
         binding.paletteButton.setOnClickListener {
             val palettes = Palette.entries

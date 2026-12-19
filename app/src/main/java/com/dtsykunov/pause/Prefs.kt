@@ -17,6 +17,7 @@ object Prefs {
     private const val KEY_SHOW_TIMER = "show_timer"
     private const val KEY_PALETTE = "palette"
     private const val KEY_SEGMENTED_COUNTDOWN = "segmented_countdown"
+    private const val KEY_COVER_STATUS_BAR = "cover_status_bar"
     private const val KEY_ALLOW_MIN = "allow_minutes"
     private const val KEY_PAUSE_AGAIN = "pause_again"
     private const val KEY_STAT_PKGS = "stat_packages"
@@ -128,6 +129,13 @@ object Prefs {
 
     fun setSegmentedCountdown(c: Context, enabled: Boolean) {
         sp(c).edit().putBoolean(KEY_SEGMENTED_COUNTDOWN, enabled).apply()
+    }
+
+    /** Whether the pause screen paints over Android's status bar instead of leaving it visible. */
+    fun coverStatusBar(c: Context): Boolean = sp(c).getBoolean(KEY_COVER_STATUS_BAR, false)
+
+    fun setCoverStatusBar(c: Context, enabled: Boolean) {
+        sp(c).edit().putBoolean(KEY_COVER_STATUS_BAR, enabled).apply()
     }
 
     /** Minutes after "Open anyway" during which the app won't be paused again. */

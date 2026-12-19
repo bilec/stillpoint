@@ -354,6 +354,16 @@
         android:layout_marginTop="8dp"
         android:minHeight="48dp" />
 
+    <com.google.android.material.materialswitch.MaterialSwitch
+        android:id="@+id/coverStatusBarSwitch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:minHeight="56dp"
+        android:text="@string/cover_status_bar"
+        android:textColor="?attr/colorOnSurface"
+        android:textSize="16sp" />
+
     <TextView
         style="@style/Eyebrow"
         android:layout_width="wrap_content"

@@ -83,8 +83,9 @@ Under **Appearance**, choose a shared palette for the app and pause screen.
 **System** follows Android's light or dark mode and uses the system accent on
 Android 12 and later, or blue on older versions.
 **Pure black** uses a black background even when Android is in light mode.
-The app's status bar matches the palette; the waiting cover leaves Android's
-status bar visible and unchanged.
+The app's status bar matches the palette. The waiting cover leaves Android's
+status bar visible and unchanged; enable **Cover status bar** to paint it with
+the palette too, which hides the clock and icons until the pause ends.
 Enable **Segmented countdown** to replace the breathing circle with a ring whose
 segments disappear as time runs out. The numeric timer remains optional.
 
