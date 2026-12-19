@@ -17,11 +17,11 @@ class SegmentedCountdownView(context: Context, attrs: AttributeSet) : View(conte
     private var segments = 0
     private var remaining = 0
 
+    /** One segment per second of the pause; each tick removes one. */
     fun update(secondsLeft: Int, duration: Int) {
-        segments = minOf(duration, 12)
-        val next = (secondsLeft * segments + duration - 1) / duration
-        if (next != remaining) {
-            remaining = next
+        segments = duration
+        if (secondsLeft != remaining) {
+            remaining = secondsLeft
             invalidate()
         }
     }
@@ -30,10 +30,12 @@ class SegmentedCountdownView(context: Context, attrs: AttributeSet) : View(conte
         super.onDraw(canvas)
         if (remaining == 0) return
         val step = 360f / segments
+        // Shrink the gap on long pauses (up to 60 segments) so the arcs stay visible.
+        val gap = minOf(4f, step / 4f)
         paint.strokeWidth = minOf(width, height) * 0.18f
         val inset = paint.strokeWidth / 2f
         repeat(remaining) { index ->
-            canvas.drawArc(inset, inset, width - inset, height - inset, -90f + index * step, step - 4f, false, paint)
+            canvas.drawArc(inset, inset, width - inset, height - inset, -90f + index * step, step - gap, false, paint)
         }
     }
 }
