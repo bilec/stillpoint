@@ -35,8 +35,8 @@ import androidx.core.content.ContextCompat
  * popups, invisible trampoline activities — and short locks don't count as reopening.
  *
  * Optionally (Prefs.pauseAgainWhenAllowEnds) the end of an app's allow window also becomes an
- * active check-in rather than a passive gate: a timer fires at [allowedUntil] and shows the
- * pause again if the user is still in that app. Deliberately keyed off that stored timestamp
+ * active check-in rather than a passive gate: a timer fires at [Prefs.allowedUntil] and shows
+ * the pause again if the user is still in that app. Deliberately keyed off that stored timestamp
  * rather than the session heuristics above, so "why did it interrupt me now?" stays answerable.
  */
 class AppMonitorService : AccessibilityService() {
@@ -50,13 +50,10 @@ class AppMonitorService : AccessibilityService() {
      *  the user is really back past the keyguard. */
     private var screenOffAt: Long? = null
 
-    /** Per-app "skip the pause" deadlines, set after Open anyway or inherited from an allowed app. */
-    private val allowedUntil = HashMap<String, Long>()
-
     /** Pending "this app's allow window just ran out" check, for the app in front. At most one:
-     *  moving to another app simply replaces it. [allowedUntil] stays the source of truth, so a
-     *  runnable left pointing at an app the user has left is harmless — it sees the app isn't in
-     *  front and stops. */
+     *  moving to another app simply replaces it. [Prefs.allowedUntil] stays the source of truth,
+     *  so a runnable left pointing at an app the user has left is harmless — it sees the app
+     *  isn't in front and stops. */
     private var expiryRunnable: Runnable? = null
 
     private val handler = Handler(Looper.getMainLooper())
@@ -238,7 +235,7 @@ class AppMonitorService : AccessibilityService() {
 
         val now = System.currentTimeMillis()
         // The allow-window is strictly per app: Open anyway only skips the pause for that app.
-        if (now < (allowedUntil[active] ?: 0L)) {
+        if (now < (Prefs.allowedUntil(this, active) ?: 0L)) {
             armExpiryCheck(active)
             return
         }
@@ -324,12 +321,12 @@ class AppMonitorService : AccessibilityService() {
      * The deadline is wall-clock while the delay is uptime-based, which is self-correcting: if
      * the device sleeps the timer fires late and the window already reads as expired; if it
      * fires early the re-arm in [onAllowExpired] waits out the remainder. The timer is only a
-     * hint to look; [allowedUntil] decides.
+     * hint to look; [Prefs.allowedUntil] decides.
      */
     private fun armExpiryCheck(pkg: String) {
         cancelExpiryCheck()
         if (!Prefs.pauseAgainWhenAllowEnds(this)) return
-        val dueAt = allowedUntil[pkg] ?: return
+        val dueAt = Prefs.allowedUntil(this, pkg) ?: return
         val check = Runnable { onAllowExpired(pkg, confirmRetries) }
         expiryRunnable = check
         handler.postDelayed(check, (dueAt - System.currentTimeMillis()).coerceAtLeast(0))
@@ -348,7 +345,7 @@ class AppMonitorService : AccessibilityService() {
         // un-pausing doesn't cancel a pending check.
         if (!Prefs.isBlocked(this, pkg)) return
         // A newer allow window may have been granted since this was armed; wait for the real one.
-        if (System.currentTimeMillis() < (allowedUntil[pkg] ?: 0L)) {
+        if (System.currentTimeMillis() < (Prefs.allowedUntil(this, pkg) ?: 0L)) {
             armExpiryCheck(pkg)
             return
         }
@@ -435,14 +432,13 @@ class AppMonitorService : AccessibilityService() {
             onOpenAnyway = {
                 Prefs.incOpens(this, pkg)
                 recordBreathing(pkg, shownAt, seconds)
-                allowedUntil[pkg] = System.currentTimeMillis() + allowWindowMs()
+                Prefs.setAllowedUntil(this, pkg, System.currentTimeMillis() + allowWindowMs())
                 // The fresh window's end is the next check-in, which is what makes it repeat.
                 armExpiryCheck(pkg)
                 overlay = null
             },
             onClose = {
                 Prefs.incCancels(this, pkg)
-                Prefs.recordCancel24h(this, pkg)
                 recordBreathing(pkg, shownAt, seconds)
                 overlay = null
                 performGlobalAction(GLOBAL_ACTION_HOME)
@@ -454,13 +450,6 @@ class AppMonitorService : AccessibilityService() {
     private fun recordBreathing(pkg: String, shownAt: Long, seconds: Int) {
         val elapsed = SystemClock.elapsedRealtime() - shownAt
         Prefs.addBreathingMs(this, pkg, minOf(elapsed, seconds * 1000L))
-    }
-
-    private fun appLabel(pkg: String): String = try {
-        val pm = packageManager
-        pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString()
-    } catch (e: Exception) {
-        pkg
     }
 
     /** Replace any pending check with [action], to run after the settle delay. Clearing
@@ -507,4 +496,11 @@ class AppMonitorService : AccessibilityService() {
         }
         super.onDestroy()
     }
+}
+
+/** The user-facing name of [pkg], or the package name itself if it can't be resolved. */
+fun Context.appLabel(pkg: String): String = try {
+    packageManager.getApplicationLabel(packageManager.getApplicationInfo(pkg, 0)).toString()
+} catch (e: Exception) {
+    pkg
 }

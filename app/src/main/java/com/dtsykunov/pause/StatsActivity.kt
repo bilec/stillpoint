@@ -93,10 +93,4 @@ class StatsActivity : AppCompatActivity() {
     } catch (e: Exception) {
         null
     }
-
-    private fun appLabel(pkg: String): String = try {
-        packageManager.getApplicationLabel(packageManager.getApplicationInfo(pkg, 0)).toString()
-    } catch (e: Exception) {
-        pkg
-    }
 }
