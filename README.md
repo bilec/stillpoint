@@ -28,8 +28,10 @@ stats.
 
 ## Build
 
+Requires JDK 17 or later and the Android SDK (platform 34). Point Gradle at the
+SDK with `ANDROID_HOME` or `sdk.dir` in `local.properties`.
+
 ```sh
-nix develop        # provides JDK 21 + Android SDK + Gradle
 ./gradlew assembleDebug
 ```
 
